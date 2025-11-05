@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caglar Baran Bora - Seesaw task</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-title">Left Weight</div>
+          <div class="stat-value" id="left-weight">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Right Weight</div>
+          <div class="stat-value" id="right-weight">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Next Weight</div>
+          <div class="stat-value" id="next-weight">?</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Tilt Angle</div>
+          <div class="stat-value" id="tilt-angle">0</div>
+        </div>
+      </div>
+      <div class="seesaw-container" id="seesaw-container">
+        <div class="triangle"></div>
+        <div class="seesaw" id="seesaw"></div>
+        <div class="seesaw-top" id="seesaw-top">
+          <div class="seesaw-left-half" id="seesaw-left-half"></div>
+          <div class="seesaw-right-half" id="seesaw-right-half"></div>
+        </div>
+
+        <!-- <div class="weight-object weight-preview" id="weight-preview"></div> -->
+      </div>
+      <div class="options">
+        <button class="clear-btn" id="clear-btn">Clear Weights</button>
+      </div>
+      <div class="weight-log" id="weight-log"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

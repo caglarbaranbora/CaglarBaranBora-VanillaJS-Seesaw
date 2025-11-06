@@ -74,6 +74,7 @@ body {
   background: #5d4e37;
   transform-origin: center center;
   transform: translateX(-50%) translateY(-50%);
+  transition: transform 0.5s ease-in-out;
   z-index: 10;
 }
 .seesaw-top {
@@ -98,8 +99,7 @@ body {
   z-index: 15;
   width: 40px;
   height: 40px;
-  transition: opacity 0.2s ease;
-  transform: translateX(50%);
+  transform-origin: 50% 50%;
 }
 .weight-object.preview {
   background: purple;

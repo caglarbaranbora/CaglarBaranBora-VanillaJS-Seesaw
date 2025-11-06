@@ -98,19 +98,16 @@ body {
   z-index: 15;
   width: 40px;
   height: 40px;
-  background: #e74c3c;
+  transition: opacity 0.2s ease;
+  transform: translateX(50%);
 }
-.weight-preview {
-  opacity: 0.6;
-}
-.weight-object.visible {
-  opacity: 1;
+.weight-object.preview {
+  background: purple;
 }
 .weight-object.placed {
-  background: red;
+  background: orange;
 }
 .options {
-  margin-top: 20;
   text-align: center;
 }
 .clear-btn {

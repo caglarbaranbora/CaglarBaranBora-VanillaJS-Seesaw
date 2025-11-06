@@ -14,61 +14,56 @@ function generateWeight() {
 }
 
 function addWeight() {
-  const container = document.querySelector(".seesaw-container");
   const seesaw = document.getElementById("seesaw");
   const seesawTop = document.getElementById("seesaw-top");
   const weightObject = document.createElement("div");
 
   weightObject.className = "weight-object";
   weightObject.id = "weight-preview";
-  document.getElementById("seesaw-container").appendChild(weightObject);
+  seesaw.appendChild(weightObject);
 
   const weightPreview = weightObject;
   const weightLog = document.getElementById("weight-log");
 
-  //show preview item
   seesawTop.addEventListener("mousemove", function (e) {
-    const rect = container.getBoundingClientRect();
+    const rect = seesaw.getBoundingClientRect();
     const x = e.clientX - rect.left;
+    const previewSize = 40 + nextWeight * 2;
 
+    weightObject.style.width = previewSize + "px";
+    weightObject.style.height = previewSize + "px";
     weightObject.style.left = x + "px";
-    weightObject.style.top = "30%";
+    weightObject.style.top = -previewSize + "px";
     weightObject.style.opacity = 0.6;
     weightPreview.innerText = nextWeight;
     weightObject.classList.add("preview");
   });
 
-  //hide prewiev item
   seesawTop.addEventListener("mouseleave", function () {
     weightPreview.classList.remove("preview");
     weightObject.style.opacity = 0;
   });
 
-  //add weight
   seesawTop.addEventListener("click", function (e) {
     e.stopPropagation();
     const rect = seesaw.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    const seesawHeight = 20;
-    const y = rect.height / 2 - seesawHeight - 20;
+    const currentWeight = nextWeight;
+    const size = 40 + currentWeight * 2;
+    const y = -size;
 
     const seesawCenter = rect.left + rect.width / 2 - rect.left;
     const distance = x - seesawCenter;
-
-    const currentWeight = nextWeight;
     nextWeight = generateWeight();
     document.getElementById("next-weight").innerText = `${nextWeight}kg`;
 
     const newWeight = document.createElement("div");
     newWeight.classList.add("weight-object", "placed");
-    let size = 40 + currentWeight * 2;
     newWeight.style.width = size + "px";
     newWeight.style.height = size + "px";
     newWeight.style.left = x + "px";
     newWeight.style.top = y + "px";
-    weightObject.style.opacity = 1;
 
-    //adding weights to sets
     if (distance > 0) {
       newWeight.style.background = "green";
       newWeight.style.border = "1px solid yellow";
@@ -85,7 +80,7 @@ function addWeight() {
     seesaw.appendChild(newWeight);
 
     addWeightToList(currentWeight, newWeight, weightLog, distance);
-    calculateAngle();
+    calculateAngle(distance);
     saveState();
   });
 
@@ -132,7 +127,7 @@ function addWeightToList(weight, weightItem, weightLog, distance) {
     weightItem.remove();
     weightLog.removeChild(weightLogItem);
     updateWeightDisplays();
-    calculateAngle();
+    calculateAngle(distance);
     saveState();
   };
   weightLogItem.appendChild(shape);
@@ -160,18 +155,21 @@ function calculateAngle() {
   let rightTorque = 0;
   let leftTorque = 0;
 
-  for (let weight of leftWeights) {
-    leftTorque += weight;
-  }
-  for (let weight of rightWeights) {
-    rightTorque += weight;
-  }
-  const torqueDiff = Math.abs(rightTorque - leftTorque);
+  const placedWeights = document.querySelectorAll(".weight-object.placed");
+  placedWeights.forEach((pWeight) => {
+    const weight = parseFloat(pWeight.dataset.weight);
+    const distance = parseFloat(pWeight.dataset.distance);
+    const torque = weight * distance;
+    if (distance > 0) {
+      rightTorque += torque;
+    } else leftTorque += Math.abs(torque);
+  });
+  const torqueDiff = rightTorque - leftTorque;
   const angle = Math.max(-30, Math.min(30, torqueDiff / 10));
   document.getElementById("tilt-angle").innerText = angle.toFixed(1);
   document.getElementById(
     "seesaw"
-  ).style.transform = `translateX(-50%) translateY(-50%) rotate(${-angle}deg)`;
+  ).style.transform = `translateX(-50%) translateY(-50%) rotate(${angle}deg)`;
 }
 
 function saveState() {
